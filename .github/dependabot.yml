@@ -2,8 +2,8 @@ version: 2
 
 multi-ecosystem-groups:
   # Every ecosystem below joins this group: its version updates, majors included, come in one pull request a month.
-  # An ignore rule holds a runtime's new version, or a database's new major, for a planned upgrade. Security updates
-  # are not grouped: each opens at once, outside this schedule.
+  # An ignore rule holds a runtime's new version for a planned upgrade. Security updates are not grouped: each opens at
+  # once, outside this schedule.
   monthly:
     schedule:
       interval: monthly
@@ -37,19 +37,6 @@ updates:
     ignore:
       - dependency-name: python
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
-
-  # Images in the workflows: the Postgres service of the Python job. Dependabot's docker updater
-  # reads every YAML file of this folder and each "image:" key in it. Postgres is a database, so
-  # a new major is a planned change; its minors, patches and digest refreshes arrive monthly.
-  - package-ecosystem: docker
-    directory: /.github/workflows
-    multi-ecosystem-group: monthly
-    patterns: ["*"]
-    cooldown:
-      default-days: 7
-    ignore:
-      - dependency-name: postgres
-        update-types: ["version-update:semver-major"]
 
   # The hash-pinned CI tools (pre-commit, zizmor).
   - package-ecosystem: pip

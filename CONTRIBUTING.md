@@ -58,7 +58,7 @@ Set up once: install [uv](https://docs.astral.sh/uv/) (it installs the Python in
 | `.github/workflows/` | CI and its Gate summary, the secret scan, dependency-age and its re-run, links, CodeQL, Scorecard |
 | `.github/scripts/` | The commit policy check and its tests |
 | `.github/requirements/` | The hash-pinned CI tools |
-| `.github/dependabot.yml` | The monthly grouped updates |
+| `.github/dependabot.yml` | One monthly pull request of updates for every ecosystem |
 
 ## Boundaries
 

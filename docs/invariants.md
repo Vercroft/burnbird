@@ -216,6 +216,12 @@ of its own.
 - No tracked file holds an email or IP address that is not on `tests/test_public_text.py`'s allowlist.
 - A schema change is a new migration, never an edit to a merged one
   (`tests/test_migration.py::test_the_models_match_the_migrated_schema`).
+- A migration after 0010 takes no long lock, rewrites no table and breaks no running code, or holds a listed exception
+  with its reason (`tests/test_migration_safety.py::test_every_migration_after_0010_is_safe`).
+- Each migration runs in its own transaction and gives up on a lock after `burnbird.migrations.LOCK_TIMEOUT`; only
+  `concurrent_index` waits longer
+  (`tests/test_migration_safety.py::test_a_locked_table_stops_only_its_own_migration`,
+  `tests/test_migration_safety.py::test_a_concurrent_index_outwaits_the_normal_limits`).
 - Every workflow image is pinned as `name:tag@sha256:<digest>`, written once and classified (`tests/test_images.py`).
 - Every action is pinned by full commit SHA (zizmor's `unpinned-uses` audit, a hook that Repository checks runs), with
   its release in a comment and at least 7 days old (checked in review, standard §4.3).

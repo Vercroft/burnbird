@@ -50,7 +50,7 @@ Set up once: install [uv](https://docs.astral.sh/uv/) (it installs the Python in
 | `src/burnbird/retention.py` | Every deletion and purge, and the lock order (`lock_repositories`) |
 | `src/burnbird/web.py`, `src/burnbird/worker.py` | The two processes: the web app and one worker pass |
 | `tests/` | The tests, in folders that mirror the feature folders |
-| `docs/` | [Run the tests locally](docs/run-the-tests-locally.md), [add a provider](docs/add-a-provider.md), and the [invariants](docs/invariants.md) |
+| `docs/` | [Run the tests locally](docs/run-the-tests-locally.md), [add a provider](docs/add-a-provider.md), [write a migration](docs/write-a-migration.md), and the [invariants](docs/invariants.md) |
 | `pyproject.toml`, `uv.lock`, `.python-version` | The project, its exact pins and tool settings, and the one Python version |
 | `scripts/` | The vendored image-age and suppressions checks |
 | `.suppressions` | Every lint suppression, one line each |
